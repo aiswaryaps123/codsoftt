@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>quiz app</title>
+  <style>
+    body{
+      font-family:arial;
+      background: linear-gradient(135deg,#ffe0f0,#d6f5ff);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      margin:0;
+    }
+    .box{
+      background:#fff;
+      padding:15px;
+      border-radius:10px;
+      width:300px;
+      text-align:center;
+      box-shadow:0 4px 8px rgba(0,0,0,0.2);
+    }
+    button{
+      margin:5px;
+      padding:8px 15px;
+      border:none;
+      border-radius:6px;
+      background:#7ec8e3;
+      color:#fff;
+      cursor:pointer;
+    }
+    button:hover{background:#5bb1cc;}
+    input,select{
+      margin:5px;
+      padding:5px;
+      width:90%;
+    }
+    .opt{
+      display:block;
+      margin:6px 0;
+      padding:6px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      cursor:pointer;
+      text-align:left;
+    }
+    .opt:hover{background:#f0f0f0;}
+    .q{
+      margin:10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="home">
+    <h2>welcome to quiz app</h2>
+    <button onclick="showCreate()">create quiz</button>
+    <button onclick="showList()">take quiz</button>
+  </div>
+
+  <div class="box" id="create" style="display:none;">
+    <h3>make a quiz</h3>
+    <input id="q" placeholder="question"><br>
+    <input id="a" placeholder="option a"><br>
+    <input id="b" placeholder="option b"><br>
+    <input id="c" placeholder="option c"><br>
+    <input id="d" placeholder="option d"><br>
+    <select id="ans">
+      <option value="a">a</option>
+      <option value="b">b</option>
+      <option value="c">c</option>
+      <option value="d">d</option>
+    </select><br>
+    <button onclick="saveQ()">save q</button>
+    <button onclick="goHome()">back</button>
+  </div>
+
+  <div class="box" id="list" style="display:none;">
+    <h3>available quiz</h3>
+    <button onclick="startQuiz()">start quiz</button>
+    <button onclick="goHome()">back</button>
+  </div>
+
+  <div class="box" id="take" style="display:none;">
+    <div id="quizbox"></div>
+  </div>
+
+  <div class="box" id="res" style="display:none;">
+    <h3>result</h3>
+    <p id="score"></p>
+    <button onclick="goHome()">home</button>
+  </div>
+
+  <script>
+    let quiz=[]
+    let qi=0
+    let sc=0
+
+    function showCreate(){
+      hideAll()
+      document.getElementById("create").style.display="block"
+    }
+    function showList(){
+      hideAll()
+      document.getElementById("list").style.display="block"
+    }
+    function goHome(){
+      hideAll()
+      document.getElementById("home").style.display="block"
+    }
+    function hideAll(){
+      document.getElementById("home").style.display="none"
+      document.getElementById("create").style.display="none"
+      document.getElementById("list").style.display="none"
+      document.getElementById("take").style.display="none"
+      document.getElementById("res").style.display="none"
+    }
+    function saveQ(){
+      let q=document.getElementById("q").value
+      let a=document.getElementById("a").value
+      let b=document.getElementById("b").value
+      let c=document.getElementById("c").value
+      let d=document.getElementById("d").value
+      let ans=document.getElementById("ans").value
+      quiz.push({q,a,b,c,d,ans})
+      alert("q added")
+    }
+    function startQuiz(){
+      if(quiz.length==0){alert("no quiz yet");return}
+      hideAll()
+      qi=0; sc=0
+      document.getElementById("take").style.display="block"
+      showQ()
+    }
+    function showQ(){
+      if(qi>=quiz.length){showRes();return}
+      let q=quiz[qi]
+      let box=document.getElementById("quizbox")
+      box.innerHTML=`<div class="q">${q.q}</div>
+        <div class="opt" onclick="check('a')">a. ${q.a}</div>
+        <div class="opt" onclick="check('b')">b. ${q.b}</div>
+        <div class="opt" onclick="check('c')">c. ${q.c}</div>
+        <div class="opt" onclick="check('d')">d. ${q.d}</div>`
+    }
+    function check(opt){
+      if(opt==quiz[qi].ans){sc++}
+      qi++
+      showQ()
+    }
+    function showRes(){
+      hideAll()
+      document.getElementById("res").style.display="block"
+      document.getElementById("score").innerText="your score: "+sc+"/"+quiz.length
+    }
+  </script>
+</body>
+</html>
